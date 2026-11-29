@@ -153,11 +153,14 @@
 (function(){var f=document.getElementById('su');if(!f)return;var m=f.querySelector('.su-msg'),b=f.querySelector('button');
 function show(t,err){m.textContent=t;m.hidden=false;m.className='su-msg'+(err?' err':'');}
 var q=new URLSearchParams(location.search);
+/* signed token from our server, sent back with the signup: posts without one never reach the mailing list (stops bots signing up strangers) */
+var T='';function getT(){fetch(f.action+'/token').then(function(r){return r.json()}).then(function(d){T=d.t||'';var h=f.querySelector('input[name=t]');if(!h){h=document.createElement('input');h.type='hidden';h.name='t';f.appendChild(h)}h.value=T}).catch(function(){})}
+getT();setInterval(getT,3*3600000);
 function get(k){try{return q.get(k)||sessionStorage.getItem(k)||''}catch(e){return q.get(k)||''}}
 try{['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))sessionStorage.setItem(k,q.get(k))})}catch(e){}
 f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='Signing you up…';
 fetch(f.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},
-body:JSON.stringify({email:f.email.value,website:f.website.value,utm_source:get('utm_source')||'research',utm_medium:get('utm_medium')||'crash-study',utm_campaign:get('utm_campaign')})}).then(function(r){return r.json()}).then(function(d){
+body:JSON.stringify({t:T,email:f.email.value,website:f.website.value,utm_source:get('utm_source')||'research',utm_medium:get('utm_medium')||'crash-study',utm_campaign:get('utm_campaign')})}).then(function(r){return r.json()}).then(function(d){
 if(d.ok){show(d.message);f.email.value='';b.textContent='Check your inbox';}else{show(d.message||'Something went wrong.',true);b.disabled=false;b.textContent='Sign up free';}
 }).catch(function(){f.submit();});});})();
 </script>
