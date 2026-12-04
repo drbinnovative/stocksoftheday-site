@@ -307,12 +307,12 @@ var q=new URLSearchParams(location.search);
 var T='';function getT(){fetch(f.action+'/token').then(function(r){return r.json()}).then(function(d){T=d.t||'';var h=f.querySelector('input[name=t]');if(!h){h=document.createElement('input');h.type='hidden';h.name='t';f.appendChild(h)}h.value=T}).catch(function(){})}
 getT();setInterval(getT,3*3600000);
 try{['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))sessionStorage.setItem(k,q.get(k))})}catch(e){}
-if(q.get('subscribed'))show('Almost done: check your inbox and tap the confirm button.');
+if(q.get('subscribed'))location.replace('/welcome/');
 if(q.get('signup_error'))show(q.get('signup_error'),true);
 f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='Signing you up…';
 fetch(f.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},
 body:JSON.stringify({t:T,email:f.email.value,website:f.website.value,utm_source:q.get('utm_source')||sessionStorage.getItem('utm_source')||'',utm_medium:q.get('utm_medium')||sessionStorage.getItem('utm_medium')||'',utm_campaign:q.get('utm_campaign')||sessionStorage.getItem('utm_campaign')||''})}).then(function(r){return r.json()}).then(function(d){
-if(d.ok){show(d.message);f.email.value='';b.textContent='Check your inbox';}else{show(d.message||'Something went wrong.',true);b.disabled=false;b.textContent='Sign up free';}
+if(d.ok){show(d.message);f.email.value='';b.textContent='Check your inbox';location.href='/welcome/';}else{show(d.message||'Something went wrong.',true);b.disabled=false;b.textContent='Sign up free';}
 }).catch(function(){f.submit();});});})();
 </script>
 <script>/* creator partner links: ?ref=code is remembered for 60 days and passed to Pro checkout */(function(){var k='sotd_ref',r=null;try{var q=new URLSearchParams(location.search).get('ref');if(q&&/^[a-z0-9_-]{2,40}$/i.test(q)){localStorage.setItem(k,JSON.stringify({r:q.toLowerCase(),t:Date.now()}))}var s=JSON.parse(localStorage.getItem(k)||'null');if(s&&Date.now()-s.t<5184e6)r=s.r}catch(e){}if(!r)return;document.querySelectorAll('a[href*="/join/"]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'ref='+encodeURIComponent(r)})})();</script>
