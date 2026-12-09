@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stocksoftheday.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://stocksoftheday.com/issues/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://stocksoftheday.com/track-record/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://stocksoftheday.com/stocks/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://stocksoftheday.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://stocksoftheday.com/issues/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://stocksoftheday.com/track-record/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://stocksoftheday.com/stocks/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://stocksoftheday.com/pro/</loc></url>
   <url><loc>https://stocksoftheday.com/terms.html</loc></url>
   <url><loc>https://stocksoftheday.com/privacy.html</loc></url>
   <url><loc>https://stocksoftheday.com/research/stock-crashes/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://stocksoftheday.com/issues/2026-12-08-cogt/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-12-07-bkv/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-12-04-frhc/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-12-03-coin/</loc><lastmod>2026-12-04</lastmod></url>
@@ -51,6 +52,7 @@
   <url><loc>https://stocksoftheday.com/issues/2026-10-06-opch/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-10-02-sdev/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-10-01-mat/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://stocksoftheday.com/stocks/cogt/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/bkv/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/frhc/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/coin/</loc><lastmod>2026-12-04</lastmod></url>
@@ -94,11 +96,12 @@
   <url><loc>https://stocksoftheday.com/stocks/opch/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/sdev/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/mat/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://stocksoftheday.com/research/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://stocksoftheday.com/research/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocksoftheday.com/research/big-gainers/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stocksoftheday.com/research/breakout-volume/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stocksoftheday.com/research/death-cross/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stocksoftheday.com/research/earnings-gap/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://stocksoftheday.com/research/golden-cross/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://stocksoftheday.com/research/losing-streak/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocksoftheday.com/research/market-selloff/</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>
