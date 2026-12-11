@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stocksoftheday.com/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://stocksoftheday.com/issues/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://stocksoftheday.com/track-record/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://stocksoftheday.com/stocks/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://stocksoftheday.com/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://stocksoftheday.com/issues/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://stocksoftheday.com/track-record/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://stocksoftheday.com/stocks/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://stocksoftheday.com/pro/</loc></url>
   <url><loc>https://stocksoftheday.com/terms.html</loc></url>
   <url><loc>https://stocksoftheday.com/privacy.html</loc></url>
   <url><loc>https://stocksoftheday.com/research/stock-crashes/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://stocksoftheday.com/issues/2026-12-10-birk/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-12-09-mbx/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-12-08-cogt/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-12-07-bkv/</loc><lastmod>2026-12-08</lastmod></url>
@@ -53,6 +54,7 @@
   <url><loc>https://stocksoftheday.com/issues/2026-10-06-opch/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-10-02-sdev/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://stocksoftheday.com/issues/2026-10-01-mat/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://stocksoftheday.com/stocks/birk/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/mbx/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/cogt/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://stocksoftheday.com/stocks/bkv/</loc><lastmod>2026-12-08</lastmod></url>
