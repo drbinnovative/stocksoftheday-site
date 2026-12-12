@@ -34,19 +34,31 @@
 </div></header>
 <section class="hero"><div class="wrap">
 <p class="kicker">Stocks of the Day Pro</p>
-<h1>Welcome to Pro. One more step.</h1>
+<h1>Welcome to Pro</h1>
 <p class="lede">Your payment went through. Stripe is emailing your receipt now.</p>
 </div></section>
 <main class="wrap">
 
+<div id="mp" hidden>
+<p><b>Your private members page</b> is where you run scans and see the full top 10, alerts and track record. <b>Bookmark it now</b>: it's just for you, with no password.</p>
+<p><a class="btn" id="mp-link" href="#">Open my members page</a></p>
+<h2>Want alerts on your phone? (optional)</h2>
+<p>Message <a href="https://t.me/SOTDalertsbot"><strong>@SOTDalertsbot</strong></a> on Telegram, the free chat app, with the same email you paid with. It sends your alerts channel invite, and you can run scans right from the chat.</p>
+</div>
+<div id="tg">
 <ol>
   <li>Open Telegram (free on phone or computer) and message <a href="https://t.me/SOTDalertsbot"><strong>@SOTDalertsbot</strong></a>.</li>
   <li>Send it the <strong>same email you just paid with</strong>.</li>
   <li>It replies with your alerts channel invite and your private members page link. Bookmark the members page.</li>
 </ol>
 <p><a class="btn" href="https://t.me/SOTDalertsbot">Open @SOTDalertsbot</a></p>
-<p>Lost your links later? Send the bot your email again. Questions: <a href="mailto:support@stocksoftheday.com">support@stocksoftheday.com</a>.</p>
+<p>No Telegram? Email <a href="mailto:support@stocksoftheday.com">support@stocksoftheday.com</a> from the email you paid with and we'll send your members page link.</p>
+</div>
+<p>Lost your link later? Send the bot your email again, or email <a href="mailto:support@stocksoftheday.com">support@stocksoftheday.com</a>.</p>
 <p>The free daily email keeps coming as usual. Pro is general market information, not investment advice.</p>
+<script>(function(){var t=new URLSearchParams(location.search).get('m');if(!t||!/^[0-9a-f]{36}$/.test(t))return;
+document.getElementById('mp-link').href='https://sotd-pro.drbinnovative.workers.dev/m/'+t;
+document.getElementById('mp').hidden=false;document.getElementById('tg').hidden=true;})();</script>
 </main>
 <footer><div class="wrap">
   <p><strong>stocksoftheday.com</strong> · © 2026 DRB Innovative Products LLC d/b/a Stocks of the Day · PO Box 1, Amazonia, MO 64421</p>

@@ -250,6 +250,34 @@ footer p{margin:0 0 6px;max-width:85ch}
     <p><a href="/issues/">See every issue</a> · <a href="/track-record/">Track record</a></p>
   </div>
 </section><!-- RECENT:END -->
+<section class="ts" id="try"><div class="ts-in">
+<style>.ts{background:#0B1A3A;color:#fff;padding:44px 0}.ts-in{max-width:760px;margin:0 auto;padding:0 20px}.ts h2{margin:0 0 6px;font-size:28px;color:#fff}.ts p{margin:0 0 12px;color:#C9D3EA}.ts form{display:flex;flex-direction:column;gap:10px;margin-top:10px}.ts textarea,.ts input[type=email]{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #33456E;background:#fff;color:#0F1B2D}.ts textarea{min-height:76px;resize:vertical}.ts .ex{display:flex;flex-wrap:wrap;gap:8px}.ts .ex button{font:14px system-ui,sans-serif;background:#16295A;color:#DCE5FA;border:1px solid #33456E;border-radius:999px;padding:6px 12px;cursor:pointer}.ts .go{font:600 16px system-ui,sans-serif;background:#2EB872;color:#fff;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;align-self:flex-start}.ts .go[disabled]{opacity:.6;cursor:default}.ts .fine{font-size:13px;color:#9FB0D4}.ts .msg{font-size:15px;color:#FFD9A0;white-space:pre-line;margin:0}.ts .msg a{color:#fff}.ts .hp{position:absolute;left:-9999px}</style>
+<h2>Test your own stock idea, free</h2>
+<p>Describe a setup in plain English. We test it on every U.S. stock since 2016 and show you every time it happened and what came next. One free scan per email.</p>
+<form class="ts-form" novalidate>
+<textarea name="text" maxlength="600" required placeholder="Stocks that fell 20% or more in one day on 5x normal volume"></textarea>
+<div class="ex"><button type="button" data-q="Stocks that fell 25% or more in one day, how many got back to their pre-drop price within 6 months?">25% crashes</button><button type="button" data-q="Stocks that gapped up 10% or more after earnings on 3x normal volume">Earnings gap-ups</button><button type="button" data-q="NVDA falling 7% or more in one day, what happened over the next month?">NVDA big drops</button></div>
+<input type="email" name="email" required autocomplete="email" placeholder="Your email">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit">Run my free scan</button>
+<p class="fine">We'll email you a confirm link: tap it and your results open (the scan takes a few minutes). Confirming also starts our free daily email, one stock, about three minutes to read; unsubscribe anytime. Past results don't predict future ones.</p>
+<p class="msg" role="status"></p>
+</form>
+<script>(function(){var W="https://sotd-pro.drbinnovative.workers.dev",f=document.querySelector('.ts-form');if(!f)return;var t="";
+fetch(W+"/subscribe/token").then(function(r){return r.json()}).then(function(d){t=d.t}).catch(function(){});
+f.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){f.text.value=b.dataset.q;f.text.focus()}});
+var m=f.querySelector('.msg'),go=f.querySelector('.go');
+f.onsubmit=function(e){e.preventDefault();m.textContent="";
+if(f.text.value.trim().length<4){m.textContent="Describe the setup you want to test.";return}
+if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){m.textContent="Enter your email so we can save your results.";return}
+go.disabled=true;go.textContent="Starting your scan…";
+fetch(W+"/freescan",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:f.text.value,email:f.email.value,website:f.website.value,t:t})})
+.then(function(r){return r.json()}).then(function(d){if(d.ok&&d.link){location.href=d.link;return}
+go.disabled=false;go.textContent="Run my free scan";m.textContent=d.message||"Something went wrong. Please try again.";
+if(d.link){var a=document.createElement('a');a.href=d.link;a.textContent=" See your scan";m.appendChild(a)}})
+.catch(function(){go.disabled=false;go.textContent="Run my free scan";m.textContent="Something went wrong. Please try again."})}})();</script>
+</div></section>
+
 
 <section>
   <div class="wrap">

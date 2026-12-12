@@ -39,7 +39,7 @@
 <main class="wrap">
 
 <div class="video" style="position:relative;padding-top:56.25%;margin:6px 0 22px;border-radius:12px;overflow:hidden;background:#0B1A3A"><video controls playsinline preload="metadata" poster="/media/pro-tutorial.jpg" title="See how Pro works: testing two stock ideas in plain English" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#0B1A3A"><source src="/media/pro-tutorial.mp4" type="video/mp4"></video></div><h2 style="margin-top:4px">Ask in plain English, right from your phone</h2>
-<p>No dashboards or passwords. You message the Pro bot in Telegram, the free chat app for phone or computer, and it sends back a link to your results.</p>
+<p>No dashboards or passwords. Type your question on your members page, or message the Pro bot in Telegram, and you get back a link to your results.</p>
 <img src="/media/pro-bot-chat.jpg" width="834" height="350" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin:4px 0 18px" alt="A Pro member asks the Telegram bot how many stocks that fell 25% or more in a day got back to their pre-drop price within 6 months. The bot replies that the scan is ready: 1,648 matches.">
 <p><b>See real results, no sign-up needed:</b></p>
 <p><a class="btn" href="https://sotd-pro.drbinnovative.workers.dev/s/24a5a9f6c1fae79432d8100e" target="_blank" rel="noopener">Do stocks come back after a 25% one-day crash?</a>
@@ -66,10 +66,38 @@ var b=document.querySelector('.fbar i');if(b)b.style.width=Math.round(100*s.take
 document.querySelectorAll('.fp').forEach(function(e){e.hidden=!s.open});
 document.querySelectorAll('.rp').forEach(function(e){e.hidden=s.open});}).catch(function(){});})();
 </script>
-<p class="trial">Pro works inside Telegram, a free app for phone or computer. If you don't have it yet, it's a quick download; connecting after checkout takes about a minute.</p>
+<p class="trial">After checkout you go straight to your private members page. Telegram, the free chat app, is optional: connect it if you want alerts on your phone.</p>
 <p><a class="btn" href="https://sotd-pro.drbinnovative.workers.dev/join/monthly">Join monthly: <span class="fp">$9</span><span class="rp" hidden>$14</span>/month</a> <a class="btn" href="https://sotd-pro.drbinnovative.workers.dev/join/yearly">Join yearly: <span class="fp">$79</span><span class="rp" hidden>$119</span>/year</a></p>
 <p class="trial"><b>Try it free for 7 days.</b> Your card is charged automatically when the trial ends, unless you cancel before then. Cancel anytime from the link in your receipt email.</p>
 <p class="trial">Rather skip the free week? Start now and pay today: <a href="https://sotd-pro.drbinnovative.workers.dev/join/monthly-now">monthly</a> or <a href="https://sotd-pro.drbinnovative.workers.dev/join/yearly-now">yearly</a>.</p>
+<section class="ts" id="try"><div class="ts-in">
+<style>.ts{background:#0B1A3A;color:#fff;padding:44px 0}.ts-in{max-width:760px;margin:0 auto;padding:0 20px}.ts h2{margin:0 0 6px;font-size:28px;color:#fff}.ts p{margin:0 0 12px;color:#C9D3EA}.ts form{display:flex;flex-direction:column;gap:10px;margin-top:10px}.ts textarea,.ts input[type=email]{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #33456E;background:#fff;color:#0F1B2D}.ts textarea{min-height:76px;resize:vertical}.ts .ex{display:flex;flex-wrap:wrap;gap:8px}.ts .ex button{font:14px system-ui,sans-serif;background:#16295A;color:#DCE5FA;border:1px solid #33456E;border-radius:999px;padding:6px 12px;cursor:pointer}.ts .go{font:600 16px system-ui,sans-serif;background:#2EB872;color:#fff;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;align-self:flex-start}.ts .go[disabled]{opacity:.6;cursor:default}.ts .fine{font-size:13px;color:#9FB0D4}.ts .msg{font-size:15px;color:#FFD9A0;white-space:pre-line;margin:0}.ts .msg a{color:#fff}.ts .hp{position:absolute;left:-9999px}</style>
+<h2>Test your own stock idea, free</h2>
+<p>Describe a setup in plain English. We test it on every U.S. stock since 2016 and show you every time it happened and what came next. One free scan per email.</p>
+<form class="ts-form" novalidate>
+<textarea name="text" maxlength="600" required placeholder="Stocks that fell 20% or more in one day on 5x normal volume"></textarea>
+<div class="ex"><button type="button" data-q="Stocks that fell 25% or more in one day, how many got back to their pre-drop price within 6 months?">25% crashes</button><button type="button" data-q="Stocks that gapped up 10% or more after earnings on 3x normal volume">Earnings gap-ups</button><button type="button" data-q="NVDA falling 7% or more in one day, what happened over the next month?">NVDA big drops</button></div>
+<input type="email" name="email" required autocomplete="email" placeholder="Your email">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit">Run my free scan</button>
+<p class="fine">We'll email you a confirm link: tap it and your results open (the scan takes a few minutes). Confirming also starts our free daily email, one stock, about three minutes to read; unsubscribe anytime. Past results don't predict future ones.</p>
+<p class="msg" role="status"></p>
+</form>
+<script>(function(){var W="https://sotd-pro.drbinnovative.workers.dev",f=document.querySelector('.ts-form');if(!f)return;var t="";
+fetch(W+"/subscribe/token").then(function(r){return r.json()}).then(function(d){t=d.t}).catch(function(){});
+f.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){f.text.value=b.dataset.q;f.text.focus()}});
+var m=f.querySelector('.msg'),go=f.querySelector('.go');
+f.onsubmit=function(e){e.preventDefault();m.textContent="";
+if(f.text.value.trim().length<4){m.textContent="Describe the setup you want to test.";return}
+if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){m.textContent="Enter your email so we can save your results.";return}
+go.disabled=true;go.textContent="Starting your scan…";
+fetch(W+"/freescan",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:f.text.value,email:f.email.value,website:f.website.value,t:t})})
+.then(function(r){return r.json()}).then(function(d){if(d.ok&&d.link){location.href=d.link;return}
+go.disabled=false;go.textContent="Run my free scan";m.textContent=d.message||"Something went wrong. Please try again.";
+if(d.link){var a=document.createElement('a');a.href=d.link;a.textContent=" See your scan";m.appendChild(a)}})
+.catch(function(){go.disabled=false;go.textContent="Run my free scan";m.textContent="Something went wrong. Please try again."})}})();</script>
+</div></section>
+
 <h2>What Pro adds</h2>
 <ul>
   <li><strong>Test any setup on ten years of the market.</strong> Describe it in plain English (“stocks that hit a new 52-week high on 3x volume”, “TSLA gapping up 5% on heavy volume”), on every U.S. stock since 2016 or just your own list of up to 50 stocks. You see every time it happened and what came next: 1 day, 1 week, 1, 3 and 6 months and 1 year later, compared with an average stock; how far it swung along the way (how often it rose or fell 10% at some point, even if it faded by the end); year by year; and which stocks match today. Download every match as a spreadsheet. Five scans a month, results in minutes, all saved on your members page.</li>
@@ -78,7 +106,7 @@ document.querySelectorAll('.rp').forEach(function(e){e.hidden=s.open});}).catch(
   <li><strong>Sector and market comparison.</strong> How each pick moved against its sector and the S&amp;P 500, 5 and 20 trading days later.</li>
   <li><strong>Intraday alerts</strong> on Telegram when a heavily traded stock makes a big move during the trading day (at most five a day, the biggest ones), also listed on your members page.</li>
   <li><strong>The full track record</strong>, with every pick and every result.</li>
-  <li><strong>Your own private members page</strong> with all of the above. No password to remember: our Telegram bot sends you the link.</li>
+  <li><strong>Your own private members page</strong> with all of the above. No password to remember: you land on it right after checkout. Bookmark it.</li>
 </ul>
 <h2>Why so cheap?</h2>
 <p>Testing a setup against history usually comes with expensive trading software:</p>
@@ -94,8 +122,8 @@ document.querySelectorAll('.rp').forEach(function(e){e.hidden=s.open});}).catch(
 <h2>How joining works</h2>
 <ol>
   <li>Pick monthly or yearly and pay on Stripe's secure checkout.</li>
-  <li>Open Telegram and message <a href="https://t.me/SOTDalertsbot">@SOTDalertsbot</a> with the email you paid with.</li>
-  <li>The bot sends your alerts channel invite and your private members page link.</li>
+  <li>You go straight to your private members page. Bookmark it: that's where you run scans and see the top 10 and alerts.</li>
+  <li>Optional: message <a href="https://t.me/SOTDalertsbot">@SOTDalertsbot</a> on Telegram with the email you paid with to get alerts on your phone and run scans from chat.</li>
 </ol>
 <p>Cancel any time from the "manage subscription" link on your members page. You keep Pro until the end of the month or year you've paid for. Payments aren't refunded, in full or in part. See our <a href="/terms.html">Terms</a>.</p>
 <p>Like the free email, Pro is general market information, not investment advice.</p>
