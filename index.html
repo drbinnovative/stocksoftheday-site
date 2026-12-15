@@ -258,7 +258,6 @@ footer p{margin:0 0 6px;max-width:85ch}
           <li>One stock every market morning, and why it moved</li>
           <li>The numbers, sources and what to watch</li>
           <li>A quick video of each pick on YouTube, TikTok and Instagram</li>
-          <li>Optional topic emails you choose later</li>
         </ul>
         <a class="btn tier-btn" href="#su-email">Sign up free</a>
       </div>
@@ -269,8 +268,7 @@ footer p{margin:0 0 6px;max-width:85ch}
         <p class="sub fp">Or $79/year (regular $149). Locked in for as long as you stay subscribed.</p>
         <p class="sub rp" hidden>Or $149/year.</p>
         <div class="founding fp" data-src="https://sotd-pro.drbinnovative.workers.dev/founding">
-          <p><b>Founding price ends Dec 31</b><span class="f-count" hidden> · <span class="f-left">25</span> of 25 spots left</span></p>
-          <div class="fbar" hidden><i style="width:0%"></i></div>
+          <p><b>Founding price ends Dec 31</b></p>
         </div>
         <ul>
           <li>Everything in Free</li>
@@ -351,10 +349,7 @@ if(d.link){var a=document.createElement('a');a.href=d.link;a.textContent=" See y
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b2fb3b9deebb462587c8dd2b0c1891cc"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (function(){var w=document.querySelector('.founding[data-src]');if(!w)return;
-fetch(w.dataset.src).then(function(r){return r.json()}).then(function(s){if(s.left==null)return;
-document.querySelectorAll('.f-left').forEach(function(e){e.textContent=s.left});
-if(s.taken>=3){document.querySelectorAll('.f-count,.fbar').forEach(function(e){e.hidden=false})}
-var b=document.querySelector('.fbar i');if(b)b.style.width=Math.max(2,Math.round(100*s.taken/s.spots))+'%';
+fetch(w.dataset.src).then(function(r){return r.json()}).then(function(s){if(s.open==null)return;
 document.querySelectorAll('.fp').forEach(function(e){e.hidden=!s.open});
 document.querySelectorAll('.rp').forEach(function(e){e.hidden=s.open});}).catch(function(){});})();
 </script>
