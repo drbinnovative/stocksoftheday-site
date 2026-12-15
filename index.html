@@ -168,6 +168,23 @@ footer p{margin:0 0 6px;max-width:85ch}
   .rows .t{grid-area:t}.rows .d{grid-area:d}.rows .m{grid-area:m}.rows .h{grid-area:h;font-size:15px}}
 </style>
 <style>.try-link{margin-top:14px}.try-link a{color:#7EE2B0;font-weight:700;font-size:17px;text-decoration:none;border-bottom:2px solid rgba(126,226,176,.5)}</style>
+<style>.ts-kick{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7EE2B0!important;margin:0 0 6px!important}.ts h3{color:#fff;font-size:20px;margin:22px 0 4px}.ts-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}.ts-cards a{display:block;background:#16295A;border:1px solid #33456E;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}.ts-cards a:hover{border-color:#7D98FF}.ts-cards img{display:block;width:100%;height:auto}.ts-cards span{display:block;padding:10px 12px;font-size:14px;line-height:1.35}.ts-demo a{color:#7EE2B0;font-weight:600}@media(max-width:720px){.ts-cards{grid-template-columns:1fr}}</style><style>.ts{background:#0B1A3A;color:#fff;padding:44px 0}.ts-in{max-width:760px;margin:0 auto;padding:0 20px}.ts h2{margin:0 0 6px;font-size:28px;color:#fff}.ts p{margin:0 0 12px;color:#C9D3EA}.ts form{display:flex;flex-direction:column;gap:10px;margin-top:10px}.ts textarea,.ts input[type=email]{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #33456E;background:#fff;color:#0F1B2D}.ts textarea{min-height:76px;resize:vertical}.ts .ex{display:flex;flex-wrap:wrap;gap:8px}.ts .ex button{font:14px system-ui,sans-serif;background:#16295A;color:#DCE5FA;border:1px solid #33456E;border-radius:999px;padding:6px 12px;cursor:pointer}.ts .go{font:600 16px system-ui,sans-serif;background:#2EB872;color:#fff;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;align-self:flex-start}.ts .go[disabled]{opacity:.6;cursor:default}.ts .fine{font-size:13px;color:#9FB0D4}.ts .msg{font-size:15px;color:#FFD9A0;white-space:pre-line;margin:0}.ts .msg a{color:#fff}.ts .hp{position:absolute;left:-9999px}</style><style>
+.hero .copy.ts{background:none;padding:0;color:inherit}
+.hero .copy .ts-form{width:100%;max-width:560px;display:flex;flex-direction:column;gap:10px}
+.hero .copy .ts-form .go{align-self:stretch}
+.hero .results{grid-area:plans;display:flex;flex-direction:column;gap:10px}
+.hero .results .ts-cards{grid-template-columns:1fr;margin:0;gap:12px}
+.hero .results .ts-cards a{display:grid;grid-template-columns:44% 1fr;align-items:center}
+.hero .results .ts-cards span{font-size:15px}
+.news-alt{width:100%;max-width:560px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+.news-alt .news-h{color:#C9D5F2;margin:0 0 10px;font-size:15px}
+.news-alt .news-h b{color:#fff}
+.plans-band{background:linear-gradient(160deg,#0B1A3A 0%,#0F2453 55%,#0B1A3A 100%);color:#fff;padding:48px 0}
+.plans-band .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.plans-band h2{color:#fff;margin:0 0 16px}
+.plans-band .tiers{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.plans-band .tiers{grid-template-columns:1fr}.hero .results .ts-cards a{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -195,20 +212,44 @@ footer p{margin:0 0 6px;max-width:85ch}
     <nav aria-label="Main"><a href="/issues/">Archive</a><a class="wide-only" href="/track-record/">Track record</a><a href="/pro/">Pro</a><a href="/login/">Log in</a></nav>
   </div>
   <div class="wrap">
-    <div class="copy">
-      <span class="pill">Free every market morning</span>
-      <h1>One stock a day. <span>Why it moved.</span></h1>
-      <p class="lede">Each morning, the stock with the most unusual trading and the story behind its move. In your inbox before the market opens.</p>
-      <form class="signup" id="signup-form" action="https://sotd-pro.drbinnovative.workers.dev/subscribe" method="post">
+    <div class="copy ts" id="try">
+      <span class="pill">Free to try</span>
+      <h1>Ask the market a question. <span>Get ten years of answers.</span></h1>
+      <p class="lede">Describe a stock setup in plain English. We test it on every U.S. stock since 2016 and show every time it happened and what came next. Mix in P/E, insider buying, short interest and more.</p>
+      <form class="ts-form" novalidate>
+<textarea name="text" maxlength="600" required placeholder="Stocks that fell 20% or more in one day on 5x normal volume"></textarea>
+<div class="ex"><button type="button" data-q="Stocks that fell 25% or more in one day, how many got back to their pre-drop price within 6 months?">25% crashes</button><button type="button" data-q="Stocks that gapped up 10% or more after earnings on 3x normal volume">Earnings gap-ups</button><button type="button" data-q="NVDA falling 7% or more in one day, what happened over the next month?">NVDA big drops</button></div>
+<input type="email" name="email" required autocomplete="email" placeholder="Your email">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="go" type="submit">Run my free scan</button>
+<p class="fine">We'll email you a confirm link: tap it and your results open (results take about a minute). Confirming also starts our free daily email, one stock, about three minutes to read; unsubscribe anytime. Past results don't predict future ones.</p>
+<p class="msg" role="status"></p>
+</form>
+      <div class="news-alt">
+        <p class="news-h"><b>Or just get one stock a day, free.</b> The stock with the most unusual trading and why it moved, in your inbox before the market opens.</p>
+        <form class="signup" id="signup-form" action="https://sotd-pro.drbinnovative.workers.dev/subscribe" method="post">
         <label class="sr" for="su-email">Email</label>
         <input id="su-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn tier-btn" type="submit">Sign up free</button>
         <p class="su-msg" role="status" hidden></p>
         <p class="fine">Free. No spam, unsubscribe in one click. By signing up you agree to our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
-        <p class="try-link"><a href="#try">New: ask any stock question and see ten years of answers, free ↓</a></p>
       </form>
+      </div>
     </div>
+    <div class="results" aria-label="Real results">
+      <p class="ts-kick">Real questions, real results</p>
+      <div class="ts-cards">
+<a href="/r/beb6b8/"><img src="/r/beb6b8/card.png" alt="Results: SPY after days when 1,000 or more stocks hit 52-week lows" loading="lazy" width="1200" height="628"><span>When 1,000+ stocks hit 52-week lows in one day, what did the market do next?</span></a>
+<a href="/r/9ce933/"><img src="/r/9ce933/card.png" alt="Results: stocks that jumped 25% or more on earnings" loading="lazy" width="1200" height="628"><span>Stocks that jumped 25%+ on earnings: did the pop last?</span></a>
+<a href="/r/a53d76/"><img src="/r/a53d76/card.png" alt="Results: SPY up 1% or more while 5% or more below its high" loading="lazy" width="1200" height="628"><span>Market bounces while 5%+ off the high: did they hold?</span></a>
+</div>
+      <p class="ts-demo"><a href="/pro/#demo">▶ Watch Pro test two ideas (4-minute video)</a></p>
+    </div>
+  </div>
+</header>
+<section class="plans-band" id="plans"><div class="wrap">
+  <h2>Free and Pro</h2>
     <div class="tiers" aria-label="Free and Pro">
       <div class="tier">
         <div class="top"><h3>Free</h3></div>
@@ -244,44 +285,8 @@ footer p{margin:0 0 6px;max-width:85ch}
         <a class="btn tier-btn" href="/pro/">Try Pro free for 7 days</a>
       </div>
     </div>
-  </div>
-</header>
-<section class="ts" id="try"><div class="ts-in"><style>.ts-kick{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7EE2B0!important;margin:0 0 6px!important}.ts h3{color:#fff;font-size:20px;margin:22px 0 4px}.ts-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}.ts-cards a{display:block;background:#16295A;border:1px solid #33456E;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}.ts-cards a:hover{border-color:#7D98FF}.ts-cards img{display:block;width:100%;height:auto}.ts-cards span{display:block;padding:10px 12px;font-size:14px;line-height:1.35}.ts-demo a{color:#7EE2B0;font-weight:600}@media(max-width:720px){.ts-cards{grid-template-columns:1fr}}</style>
-<style>.ts{background:#0B1A3A;color:#fff;padding:44px 0}.ts-in{max-width:760px;margin:0 auto;padding:0 20px}.ts h2{margin:0 0 6px;font-size:28px;color:#fff}.ts p{margin:0 0 12px;color:#C9D3EA}.ts form{display:flex;flex-direction:column;gap:10px;margin-top:10px}.ts textarea,.ts input[type=email]{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #33456E;background:#fff;color:#0F1B2D}.ts textarea{min-height:76px;resize:vertical}.ts .ex{display:flex;flex-wrap:wrap;gap:8px}.ts .ex button{font:14px system-ui,sans-serif;background:#16295A;color:#DCE5FA;border:1px solid #33456E;border-radius:999px;padding:6px 12px;cursor:pointer}.ts .go{font:600 16px system-ui,sans-serif;background:#2EB872;color:#fff;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;align-self:flex-start}.ts .go[disabled]{opacity:.6;cursor:default}.ts .fine{font-size:13px;color:#9FB0D4}.ts .msg{font-size:15px;color:#FFD9A0;white-space:pre-line;margin:0}.ts .msg a{color:#fff}.ts .hp{position:absolute;left:-9999px}</style>
-<p class="ts-kick">What Pro does</p>
-<h2>Ask the market a question. Get ten years of answers.</h2>
-<p>Describe a stock setup in plain English. We test it on every U.S. stock since 2016 and show every time it happened and what came next. Here are real ones:</p>
-<div class="ts-cards">
-<a href="/r/beb6b8/"><img src="/r/beb6b8/card.png" alt="Results: SPY after days when 1,000 or more stocks hit 52-week lows" loading="lazy" width="1200" height="628"><span>When 1,000+ stocks hit 52-week lows in one day, what did the market do next?</span></a>
-<a href="/r/9ce933/"><img src="/r/9ce933/card.png" alt="Results: stocks that jumped 25% or more on earnings" loading="lazy" width="1200" height="628"><span>Stocks that jumped 25%+ on earnings: did the pop last?</span></a>
-<a href="/r/a53d76/"><img src="/r/a53d76/card.png" alt="Results: SPY up 1% or more while 5% or more below its high" loading="lazy" width="1200" height="628"><span>Market bounces while 5%+ off the high: did they hold?</span></a>
-</div>
-<p class="ts-demo"><a href="/pro/#demo">▶ Watch Pro test two ideas (4-minute video)</a></p>
-<h3>Try your own, free</h3>
-<p>Mix in P/E, insider buying, short interest and more. One free scan per email.</p>
-<form class="ts-form" novalidate>
-<textarea name="text" maxlength="600" required placeholder="Stocks that fell 20% or more in one day on 5x normal volume"></textarea>
-<div class="ex"><button type="button" data-q="Stocks that fell 25% or more in one day, how many got back to their pre-drop price within 6 months?">25% crashes</button><button type="button" data-q="Stocks that gapped up 10% or more after earnings on 3x normal volume">Earnings gap-ups</button><button type="button" data-q="NVDA falling 7% or more in one day, what happened over the next month?">NVDA big drops</button></div>
-<input type="email" name="email" required autocomplete="email" placeholder="Your email">
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="go" type="submit">Run my free scan</button>
-<p class="fine">We'll email you a confirm link: tap it and your results open (results take about a minute). Confirming also starts our free daily email, one stock, about three minutes to read; unsubscribe anytime. Past results don't predict future ones.</p>
-<p class="msg" role="status"></p>
-</form>
-<script>(function(){var W="https://sotd-pro.drbinnovative.workers.dev",f=document.querySelector('.ts-form');if(!f)return;var t="";
-fetch(W+"/subscribe/token").then(function(r){return r.json()}).then(function(d){t=d.t}).catch(function(){});
-f.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){f.text.value=b.dataset.q;f.text.focus()}});
-var m=f.querySelector('.msg'),go=f.querySelector('.go');
-f.onsubmit=function(e){e.preventDefault();m.textContent="";
-if(f.text.value.trim().length<4){m.textContent="Describe the setup you want to test.";return}
-if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){m.textContent="Enter your email so we can save your results.";return}
-go.disabled=true;go.textContent="Starting your scan…";
-fetch(W+"/freescan",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:f.text.value,email:f.email.value,website:f.website.value,t:t})})
-.then(function(r){return r.json()}).then(function(d){if(d.ok&&d.link){location.href=d.link;return}
-go.disabled=false;go.textContent="Run my free scan";m.textContent=d.message||"Something went wrong. Please try again.";
-if(d.link){var a=document.createElement('a');a.href=d.link;a.textContent=" See your scan";m.appendChild(a)}})
-.catch(function(){go.disabled=false;go.textContent="Run my free scan";m.textContent="Something went wrong. Please try again."})}})();</script>
 </div></section>
+
 <!-- RECENT:START --><section class="recent">
   <div class="wrap">
     <div class="head"><p class="kicker">Recent issues</p><h2>The latest picks</h2></div>
@@ -330,6 +335,19 @@ if(d.link){var a=document.createElement('a');a.href=d.link;a.textContent=" See y
   </div>
 </footer>
 
+<script>(function(){var W="https://sotd-pro.drbinnovative.workers.dev",f=document.querySelector('.ts-form');if(!f)return;var t="";
+fetch(W+"/subscribe/token").then(function(r){return r.json()}).then(function(d){t=d.t}).catch(function(){});
+f.querySelectorAll('.ex button').forEach(function(b){b.onclick=function(){f.text.value=b.dataset.q;f.text.focus()}});
+var m=f.querySelector('.msg'),go=f.querySelector('.go');
+f.onsubmit=function(e){e.preventDefault();m.textContent="";
+if(f.text.value.trim().length<4){m.textContent="Describe the setup you want to test.";return}
+if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){m.textContent="Enter your email so we can save your results.";return}
+go.disabled=true;go.textContent="Starting your scan…";
+fetch(W+"/freescan",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:f.text.value,email:f.email.value,website:f.website.value,t:t})})
+.then(function(r){return r.json()}).then(function(d){if(d.ok&&d.link){location.href=d.link;return}
+go.disabled=false;go.textContent="Run my free scan";m.textContent=d.message||"Something went wrong. Please try again.";
+if(d.link){var a=document.createElement('a');a.href=d.link;a.textContent=" See your scan";m.appendChild(a)}})
+.catch(function(){go.disabled=false;go.textContent="Run my free scan";m.textContent="Something went wrong. Please try again."})}})();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b2fb3b9deebb462587c8dd2b0c1891cc"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 (function(){var w=document.querySelector('.founding[data-src]');if(!w)return;
