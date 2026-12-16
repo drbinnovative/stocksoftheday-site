@@ -97,5 +97,11 @@
 </div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b2fb3b9deebb462587c8dd2b0c1891cc"}'></script><!-- End Cloudflare Web Analytics -->
 <script>/* creator partner links: ?ref=code is remembered for 60 days and passed to Pro checkout */(function(){var k='sotd_ref',r=null;try{var q=new URLSearchParams(location.search).get('ref');if(q&&/^[a-z0-9_-]{2,40}$/i.test(q)){localStorage.setItem(k,JSON.stringify({r:q.toLowerCase(),t:Date.now()}))}var s=JSON.parse(localStorage.getItem(k)||'null');if(s&&Date.now()-s.t<5184e6)r=s.r}catch(e){}if(!r)return;document.querySelectorAll('a[href*="/join/"]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'ref='+encodeURIComponent(r)})})();</script>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('sotd_ref')||'null');if(!s||Date.now()-s.t>5184e6)return;
+var box=document.querySelector('.founding');if(!box)return;var w='https://sotd-pro.drbinnovative.workers.dev';
+Promise.all([fetch(w+'/creator?ref='+encodeURIComponent(s.r)).then(function(r){return r.json()}),fetch(w+'/founding').then(function(r){return r.json()})]).then(function(a){
+var c=a[0],f=a[1];if(!c.ok||f.open)return;var p=document.createElement('p');p.className='creator-offer';
+p.innerHTML='<b>Through '+c.name.replace(/[<>&]/g,'')+'’s link:</b> Pro is $9/month for your first 12 months (then $19), or $79 for your first year (then $149). Offer ends Jan 31.';
+box.appendChild(p)})}catch(e){}})();</script>
 </body>
 </html>
